@@ -168,14 +168,14 @@ class Translator:
         """
         Parses a single statement
         """
-        if stmt['type'] in 'quantumInstruction':
+        if stmt['type'] == 'quantumInstruction':
             ids = stmt['instruction']['indexIdList']
             self._parse_instruction(ids, stmt['instruction'])    
 
-        elif stmt['type'] in 'assignmentStatement':
+        elif stmt['type'] == 'assignmentStatement':
             self._parse_assignment(stmt['assign'])
 
-        elif stmt['type'] in 'loopStatement':
+        elif stmt['type'] == 'loopStatement':
             op = stmt['sig']['op']
             expr = None
             if 'expr' in stmt['sig']:
@@ -187,11 +187,11 @@ class Translator:
                 while expr:
                     for each in block:
                         self.parse_statements(each)
-        elif stmt['type'] in 'expressionStatement':
+        elif stmt['type'] == 'expressionStatement':
             self._parse_expression(stmt['expr'])
-        elif stmt['type'] in 'aliasStatement':
+        elif stmt['type'] == 'aliasStatement':
             self._parse_alias(stmt)
-        elif stmt['type'] in 'timingStatement':
+        elif stmt['type'] == 'timingStatement':
             self._parse_alias(stmt)
         else:
             print(stmt['type'], "ADD SUPPORT FOR THIS")

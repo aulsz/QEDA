@@ -48,10 +48,10 @@ class QEDA:
         self.lexer = qasm3Lexer(self.input_stream)
 
     def _getParser(self):
-        self.parser = qasm3Parser(self.lexer)
+        self.parser = qasm3Parser(CommonTokenStream(self.lexer))
 
     def _getTree(self):
-        self.tree = parser.program()
+        self.tree = self.parser.program()
 
     def _getListener(self):
         self.listener = QEDAListener()
@@ -72,9 +72,10 @@ class QEDA:
             self._getWalker()
             self.Walk()
         except Exception as e:
-            pass
+            raise
 
-if __name__ in '__main__':
+if __name__ == '__main__':
     args = docopt(__doc__, version='0.0.1')
     x = QEDA(args)
     print(x.qfile, x.callback, x.calc, x.pcb, x.schema)
+    x.ParseQFile()

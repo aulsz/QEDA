@@ -15,9 +15,9 @@ class Synthesizer:
         self.qcirc = {}
 
         for key in self.circ.keys():
-            self.qcirc[key] = self.circ[key]
+            self.qcirc[key] = list(self.circ[key])
             self.qcirc[key].append(Module.from_file('Photon-Source.kicad_mod'))
-            for each in self.qcirc[key]:
+            for each in list(self.qcirc[key]):  # snapshot to avoid infinite growth
                 print(each)
                 self.qcirc[key].append(Module.from_file(each[0] + each[1] + '.kicad_mod'))
 
